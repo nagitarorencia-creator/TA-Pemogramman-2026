@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI TEK CWE — Rekapitulasi Sarpras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="no-print sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight">Super Admin Sarpras (GA)</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Politeknik Kelapa Sawit Citra Widya Edukasi</p>
+        </div>
+      </div>
+
+      <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-lg whitespace-nowrap hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <nav aria-label="Menu Super Admin Sarpras" class="no-print flex flex-wrap items-center gap-2 bg-light-surface border-2 border-light-outline-variant rounded-xl p-2">
+      <a href="/admin/antrean.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+        <span>Antrean &amp; Penugasan</span>
+      </a>
+      <a href="/admin/monitoring.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+        <span>Monitoring Pekerjaan</span>
+      </a>
+      <a href="/admin/rekapitulasi.html" aria-current="page" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+        <span>Rekapitulasi Sarpras</span>
+      </a>
+      <a href="/admin/teknisi.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span>Kelola Teknisi</span>
+      </a>
+    </nav>
+
+    <section class="bg-light-surface border-2 border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Rekapitulasi Maintenance History</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Tercatat otomatis dari tiket selesai (menggantikan input manual Excel).</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-label text-label-md text-light-on-surface-variant">Total Riwayat:</span>
+        <span id="stat-total-rekap" class="font-headline text-display-lg text-success tabular-nums">0</span>
+      </div>
+    </section>
+
+    <section class="no-print bg-light-surface border-2 border-light-outline-variant rounded-md p-4 flex flex-wrap items-end justify-between gap-3">
+      <div class="flex flex-wrap items-end gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="filter-mulai" class="font-label text-label-sm">Dari Tanggal</label>
+          <input id="filter-mulai" type="date" class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-mono text-mono-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="filter-akhir" class="font-label text-label-sm">Sampai Tanggal</label>
+          <input id="filter-akhir" type="date" class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-mono text-mono-md">
+        </div>
+        <button id="btn-filter" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Terapkan</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-success-container text-on-success-container border-2 border-success font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md">download</span>
+          <span>Ekspor CSV / Excel</span>
+        </button>
+        <button id="btn-print-pdf" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md">print</span>
+          <span>Cetak Rekap PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="bg-light-surface border-2 border-light-outline-variant rounded-md overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low font-label text-label-md text-light-on-surface">
+          <tr>
+            <th class="p-3">Tanggal</th>
+            <th class="p-3">Tiket</th>
+            <th class="p-3">Lokasi</th>
+            <th class="p-3">Kerusakan</th>
+            <th class="p-3">Teknisi</th>
+            <th class="p-3">Durasi</th>
+            <th class="p-3">Suku Cadang</th>
+            <th class="p-3">Ulasan Pelapor</th>
+          </tr>
+        </thead>
+        <tbody id="rekap-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="/src/js/admin-rekap.js"></script>
+</body>
+</html>

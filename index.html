@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI TEK CWE — Portal Pelaporan Fasilitas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-3.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">engineering</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight">HI TEK CWE — Portal Pelapor</h1>
+          <p id="user-info" class="font-body text-body-md text-light-on-surface-variant">Memuat profil...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-comfort" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span>Comfort Mode</span>
+        </button>
+        <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant font-label text-label-md hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <div id="pelapor-toast" role="status" class="hidden items-center justify-between gap-3 px-4 py-3 rounded-md border-2">
+      <span id="pelapor-toast-text" class="font-label text-label-lg"></span>
+      <button id="btn-close-toast" type="button" aria-label="Tutup notifikasi">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Form Lapor 3 Langkah -->
+    <section class="bg-light-surface border-2 border-light-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-4">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Laporkan Kerusakan Fasilitas (3 Langkah)</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Pilih ruangan, jelaskan keluhan singkat, dan kirim langsung ke antrean Sarpras.</p>
+      </div>
+
+      <form id="form-lapor" class="flex flex-col gap-4" novalidate>
+        <!-- Langkah 1: Lokasi -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex flex-col gap-1">
+            <label for="sel-gedung" class="font-label text-label-md">1. Gedung / Area</label>
+            <select id="sel-gedung" required class="rounded-sm border-2 border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md"></select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sel-lantai" class="font-label text-label-md">Lantai</label>
+            <select id="sel-lantai" required disabled class="rounded-sm border-2 border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md disabled:opacity-50"></select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sel-ruangan" class="font-label text-label-md">Ruangan</label>
+            <select id="sel-ruangan" required disabled class="rounded-sm border-2 border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md disabled:opacity-50"></select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sel-fasilitas" class="font-label text-label-md">Unit Aset (Opsional)</label>
+            <select id="sel-fasilitas" disabled class="rounded-sm border-2 border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md disabled:opacity-50"></select>
+          </div>
+        </div>
+
+        <!-- Langkah 2: Kategori & Keluhan -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="sel-kategori" class="font-label text-label-md">2. Kategori Kerusakan</label>
+            <select id="sel-kategori" required class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 font-body text-body-md">
+              <option value="AC">AC</option>
+              <option value="Listrik & Air">Listrik &amp; Air</option>
+              <option value="Proyektor / AV Kelas">Proyektor / AV Kelas</option>
+              <option value="Komputer & Lab">Komputer &amp; Lab</option>
+              <option value="Perabot & Bangunan">Perabot &amp; Bangunan</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Area Luar">Area Luar</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sel-urgensi" class="font-label text-label-md">Tingkat Urgensi</label>
+            <select id="sel-urgensi" class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 font-body text-body-md">
+              <option value="Normal">Normal</option>
+              <option value="Mengganggu Aktivitas">Mengganggu Aktivitas</option>
+              <option value="Darurat/Bahaya">Darurat / Bahaya</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Peringatan Anti-Duplikasi (+1 Ikut Pantau) -->
+        <div id="duplicate-alert" class="hidden rounded-md bg-warning-container border-2 border-warning p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-on-warning-container">Laporan Aktif Sudah Ada (<span id="dup-tiket" class="font-mono"></span>)</span>
+            <p id="dup-judul" class="font-title text-title-md text-on-warning-container"></p>
+            <p class="font-body text-body-md text-on-warning-container">Status: <strong id="dup-status"></strong></p>
+          </div>
+          <button id="btn-ikut-pantau" type="button" class="px-4 py-2 rounded-full bg-warning text-on-warning font-label text-label-md hover:opacity-90">
+            +1 Ikut Pantau
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Gejala Cepat (klik untuk isi otomatis):</span>
+          <div id="gejala-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inp-judul" class="font-label text-label-md">Judul Keluhan</label>
+          <input id="inp-judul" type="text" required placeholder="Contoh: AC Bocor di Lab Komputer 2" class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inp-deskripsi" class="font-label text-label-md">Deskripsi Singkat</label>
+          <textarea id="inp-deskripsi" rows="3" required placeholder="Jelaskan kondisi kerusakan secara singkat..." class="rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 font-body text-body-md"></textarea>
+        </div>
+
+        <!-- Langkah 3: Foto & Kirim -->
+        <div class="flex flex-col gap-2">
+          <label for="inp-foto" class="font-label text-label-md">3. Foto Bukti Kerusakan (Opsional, dikompresi otomatis)</label>
+          <input id="inp-foto" type="file" accept="image/*" class="font-body text-body-md">
+          <div id="foto-preview-wrap" class="hidden">
+            <img id="foto-preview" alt="Pratinjau foto bukti" class="w-48 h-32 object-cover rounded-sm border-2 border-light-outline-variant">
+          </div>
+        </div>
+
+        <button id="btn-submit-lapor" type="submit" class="self-start px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-10 transition-colors disabled:opacity-50">
+          Kirim Laporan Sekarang
+        </button>
+      </form>
+    </section>
+
+    <!-- Daftar Laporan & Live Tracking 4 Tahap -->
+    <section class="flex flex-col gap-4">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Pantauan Laporan Saya</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Pantau progres perbaikan 4 tahap secara langsung di dalam sistem.</p>
+      </div>
+      <div id="my-tickets-list" class="flex flex-col gap-4"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/js/pelapor.js"></script>
+</body>
+</html>

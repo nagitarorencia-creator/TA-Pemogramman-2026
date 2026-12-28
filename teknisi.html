@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI TEK CWE — Panel Kerja Teknisi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-3.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight">HI TEK CWE — Panel Teknisi</h1>
+          <p id="user-info" class="font-body text-body-md text-light-on-surface-variant">Memuat profil...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-comfort" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span>Comfort Mode</span>
+        </button>
+        <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant font-label text-label-md hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <div id="teknisi-toast" role="status" class="hidden items-center justify-between gap-3 px-4 py-3 rounded-md border-2">
+      <span id="teknisi-toast-text" class="font-label text-label-lg"></span>
+      <button id="btn-close-toast" type="button" aria-label="Tutup notifikasi">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+      <article class="bg-light-surface border-2 border-light-outline-variant rounded-md p-4 flex items-center justify-between">
+        <span class="font-label text-label-lg text-light-on-surface-variant">Tugas Aktif</span>
+        <span id="stat-aktif" class="font-headline text-display-lg text-warning tabular-nums">0</span>
+      </article>
+      <article class="bg-light-surface border-2 border-light-outline-variant rounded-md p-4 flex items-center justify-between">
+        <span class="font-label text-label-lg text-light-on-surface-variant">Menunggu Suku Cadang</span>
+        <span id="stat-sukucadang" class="font-headline text-display-lg text-light-primary tabular-nums">0</span>
+      </article>
+      <article class="bg-light-surface border-2 border-light-outline-variant rounded-md p-4 flex items-center justify-between">
+        <span class="font-label text-label-lg text-light-on-surface-variant">Selesai</span>
+        <span id="stat-selesai" class="font-headline text-display-lg text-success tabular-nums">0</span>
+      </article>
+    </section>
+
+    <section class="flex flex-wrap items-center justify-between gap-3 bg-light-surface border-2 border-light-outline-variant rounded-md p-4">
+      <h2 class="font-headline text-title-lg text-light-on-surface">Daftar Penugasan Lapangan</h2>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-filter="aktif" class="filter-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Aktif</button>
+        <button type="button" data-filter="selesai" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-md">Selesai</button>
+        <button type="button" data-filter="semua" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-md">Semua</button>
+      </div>
+    </section>
+
+    <section id="teknisi-tasks-list" class="flex flex-col gap-4"></section>
+  </main>
+
+  <script type="module" src="/src/js/teknisi.js"></script>
+</body>
+</html>

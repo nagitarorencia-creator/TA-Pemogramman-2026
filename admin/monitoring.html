@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HI TEK CWE — Monitoring Pekerjaan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight">Super Admin Sarpras (GA)</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Politeknik Kelapa Sawit Citra Widya Edukasi</p>
+        </div>
+      </div>
+
+      <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-lg whitespace-nowrap hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <nav aria-label="Menu Super Admin Sarpras" class="flex flex-wrap items-center gap-2 bg-light-surface border-2 border-light-outline-variant rounded-xl p-2">
+      <a href="/admin/antrean.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+        <span>Antrean &amp; Penugasan</span>
+      </a>
+      <a href="/admin/monitoring.html" aria-current="page" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+        <span>Monitoring Pekerjaan</span>
+      </a>
+      <a href="/admin/rekapitulasi.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+        <span>Rekapitulasi Sarpras</span>
+      </a>
+      <a href="/admin/teknisi.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span>Kelola Teknisi</span>
+      </a>
+    </nav>
+
+    <div id="admin-toast" role="status" class="hidden items-center justify-between gap-3 px-4 py-3 rounded-md border-2">
+      <span id="toast-message" class="font-label text-label-lg"></span>
+      <button id="btn-close-toast" type="button" aria-label="Tutup notifikasi">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+      <article class="bg-light-surface border-2 border-light-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Sedang Dikerjakan</span>
+          <span id="stat-teknisi-aktif" class="font-body text-body-md text-light-on-surface-variant">0 Teknisi di Lapangan</span>
+        </div>
+        <span id="stat-diproses" class="font-headline text-display-lg text-warning tabular-nums">0</span>
+      </article>
+
+      <article class="bg-light-surface border-2 border-light-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Selesai Hari Ini</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">Sudah Diperbaiki</span>
+        </div>
+        <span id="stat-selesai-hari-ini" class="font-headline text-display-lg text-success tabular-nums">0</span>
+      </article>
+    </section>
+
+    <section class="bg-light-surface border-2 border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Pemantauan Progres Teknisi</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Pantau tahapan kerja lapangan dari verifikasi hingga perbaikan tuntas.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="chip-semua" type="button" data-filter="semua" class="filter-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Semua (0)</button>
+        <button id="chip-diproses" type="button" data-filter="diproses" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-md">Diproses (0)</button>
+        <button id="chip-diverifikasi" type="button" data-filter="diverifikasi" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-md">Diverifikasi (0)</button>
+        <button id="chip-sukucadang" type="button" data-filter="sukucadang" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-label text-label-md">Menunggu Suku Cadang (0)</button>
+      </div>
+    </section>
+
+    <section id="monitoring-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch"></section>
+  </main>
+
+  <script type="module" src="/src/js/admin-monitoring.js"></script>
+</body>
+</html>
